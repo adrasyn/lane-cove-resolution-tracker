@@ -51,6 +51,29 @@ class SummaryContextTests(unittest.TestCase):
             finally:
                 build.ROOT, build.SITE = original_root, original_site
 
+    def test_corrected_smart_glasses_identifier_preserves_one_history(self):
+        issues = [i for i in self.model['issues'] if {'1/2026', '215/2026'} & set(i['keys'])]
+        self.assertEqual(len(issues), 1)
+        issue = issues[0]
+        self.assertEqual(issue['id'], 'resolution-1-2026')
+        self.assertEqual(set(issue['keys']), {'1/2026', '215/2026'})
+        entries = [e for d in issue['days'] for e in d['entries']]
+        self.assertEqual(sum(e['type'] == 'decision' for e in entries), 1)
+        self.assertEqual(sum(e['type'] == 'note' and e['date'] == '2026-10-14' for e in entries), 1)
+        november = next(e for e in entries if e['type'] == 'note' and e['date'] == '2026-11-12')
+        self.assertEqual(november['key'], '215/2026')
+        status = next(e for e in entries if e['type'] == 'status' and e['date'] == '2026-11-19')
+        self.assertEqual(status['key'], '215/2026')
+        self.assertIn('to Completed', status['text'])
+
+    def test_corrected_identifier_uses_latest_status_and_retains_both_rows(self):
+        issues, _, rows, _ = self.compile()
+        issue = next(i for i in issues if i['id'] == 'resolution-1-2026')
+        self.assertEqual(issue['status'], 'Completed')
+        self.assertIn('22102026:1/2026', rows)
+        self.assertIn('19112026:215/2026', rows)
+        self.assertIn('215/2026', issue['aliases'])
+
     def test_changed_physical_source_requires_inventory_review(self):
         def change_source(directory):
             path=directory/'structured/22102026-rows.json'

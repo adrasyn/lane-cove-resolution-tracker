@@ -1,6 +1,6 @@
 # Lane Cove Council Resolution Tracker
 
-An independent website covering every resolution listed in the nine 2026 Resolution Tracker editions available through 22 October 2026. The catalogue groups 221 in-scope resolutions into 165 issue pages and includes 38 related earlier decisions. It retains 1,014 dated timeline positions and 901 complete tracker rows across 37 distinct editions from April 2023 to October 2026.
+An independent website covering every resolution listed in the ten 2026 Resolution Tracker editions available through 19 November 2026. The catalogue groups 234 in-scope source minute-item identifiers (including Council’s corrected smart-glasses identifier) into 175 issue pages and includes 38 related earlier decisions. It retains 1,076 dated timeline positions and 956 complete tracker rows across 38 distinct editions from April 2023 to November 2026.
 
 ![The issue browser on desktop](docs/assets/desktop.png)
 
@@ -25,7 +25,7 @@ node --check dist/app.js
 
 `catalogue/structured/` retains extracted physical table columns and source metadata. Editorial files contain resident-facing summaries. `catalogue/historical-links.json` records explicit earlier-phase links; minutes verification records document source-number corrections and adoption checks. `dist/coverage.json` is the downloadable coverage inventory. PDFs are linked directly from Council rather than bundled in the website. Rebuilding does not fetch new editions.
 
-The interface keeps compact glossy tiles, live search, date-based shading, pointer tilt and reversible two-face flip transitions. Only visible tiles participate in navigation animation. Desktop histories use a compact elapsed-time dot overview above newest-first expandable update rows. The latest update opens by default; dots and the date-only selector open the matching row. Phones retain the chronological vertical timeline and start with no update expanded. Category checkboxes start with all categories selected and combine with the search; selections survive opening and returning from an issue. Phones keep the vertical list and an inline update reader. Original wording and PDF links accompany every summary; complete repeated monthly rows remain under the source disclosure.
+The interface keeps compact glossy tiles, live search, date-based shading, pointer tilt and reversible two-face flip transitions. Only visible tiles participate in navigation animation. Desktop histories use a compact elapsed-time dot overview above newest-first expandable update rows. The latest update opens by default; dots and the date-only selector open the matching row. Phones retain the newest-first vertical timeline and start with no update expanded. Category checkboxes start with all categories selected and combine with the search; selections survive opening and returning from an issue. Phones keep the vertical list and an inline update reader. Original wording and PDF links accompany every summary; complete repeated monthly rows remain under the source disclosure.
 
 ## Source limits and rules
 

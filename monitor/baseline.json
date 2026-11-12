@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "provenance": "Hashes of original PDFs used to build the reviewed catalogue; exported 2026-10-22.",
+  "provenance": "Original reviewed catalogue hashes exported 2026-10-22; the 19 November 2026 edition was incorporated after physical/source/editorial review on 2026-11-13. See monitor/accepted/.",
   "documents": [
     {
       "date": "07122023",
@@ -305,6 +305,14 @@
       "pdf_url": "https://ecouncil.lanecove.nsw.gov.au/TRIM/documents_TE/161651119/TRIM_Resolution%20Tracker%20for%2024%20October%202024%20Council%20Meeting_1843419.PDF",
       "pages": 17,
       "sha256": "0bfe3940bed1a3dfaed0d6784e17e94777ac131471e1749487c26e4d433c3075"
+    },
+    {
+      "date": "19112026",
+      "agenda": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_AGN_AT.HTM",
+      "source": "https://ecouncil.lanecove.nsw.gov.au/trim/GenDocLink.asp?RecId=88188/26",
+      "pdf_url": "https://ecouncil.lanecove.nsw.gov.au/TRIM/documents_TE/753473550/TRIM_Resolution%20Tracker%20for%20Council%20meeting%2019%20November%202026_2064907.PDF",
+      "pages": 57,
+      "sha256": "ab81840a5e5170e286ecdf2cd71d26b9351a49c066d6239294c8b323cbce0da9"
     }
   ]
 }

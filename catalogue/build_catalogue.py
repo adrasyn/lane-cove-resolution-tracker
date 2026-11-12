@@ -7,11 +7,18 @@ fingerprint=lambda s:re.sub(r'[^a-z0-9]','',s.lower())
 iso=lambda ed:ed[4:]+'-'+ed[2:4]+'-'+ed[:2]
 load=lambda p:json.loads(p.read_text())
 CATEGORY_SYMBOLS={'Council & governance':'council','Community & services':'community'}
+# Verified against adopted 24 September minutes p9 and the November tracker.
+# Keep physical source keys; use this identity only to combine the corrected history.
+IDENTIFIER_ALIASES={'1/2026':'215/2026'}
+def identity(key):return IDENTIFIER_ALIASES.get(key,key)
+
 # Related decisions are grouped explicitly; nothing is joined solely by a title match.
 GROUPS=[
  ('market-square',['224/2025','290/2025','45/2026','130/2026']),
  ('karilla-avenue',['254/2024','53/2026']),
- ('food-scraps',['60/2025','185/2025','71/2026']),
+ ('food-scraps',['60/2025','185/2025','71/2026','246/2026']),
+ ('resolution-152-2026',['152/2026','241/2026']),
+ ('resolution-1-2026',['1/2026','215/2026']),
  ('community-e-shuttle',['158/2024','81/2026']),
  ('st-leonards-return-and-earn',['257/2024','192/2026']),
  ('pacific-highway-2-4',['201/2025','72/2026']),
@@ -141,8 +148,12 @@ def model():
   if not any(k in members for k in keys):continue
   rows=sorted([r for k in keys for r in bykey[k]],key=lambda r:(iso(r['edition']),r['meeting'],r['key']))
   events=[];checks=[]
-  for key in keys:
-   rs=bykey[key];first=rs[0]
+  for logical_key in dict.fromkeys(identity(k) for k in keys):
+   rs=[r for r in rows if identity(r['key'])==logical_key];first=rs[0]
+   if len({r['key'] for r in rs})>1:
+    if len({(r['meeting'],fingerprint(r['title']),fingerprint(r['resolution'])) for r in rs})!=1:
+     raise ValueError('Corrected identifier has conflicting decision evidence: '+logical_key)
+   key=first['key']
    # Earliest available wording avoids silently replacing an earlier adopted decision.
    events.append({'date':first['meeting'],'type':'decision','key':key,'text':flat(first['resolution']),'evidenceText':first['resolution'],'edition':first['edition'],'pages':first['pages'],'dateNote':''})
    notes=collections.defaultdict(list)
@@ -152,13 +163,13 @@ def model():
     for note in dated_notes(row):
      sig=(note['date'],fingerprint(note['text']))
      if not any(fingerprint(v['text'])==sig[1] for v in notes[note['date']]):
-      notes[note['date']].append({**note,'edition':row['edition'],'pages':row['pages']})
+      notes[note['date']].append({**note,'edition':row['edition'],'pages':row['pages'],'sourceKey':row['key']})
     status=flat(row['status']);target=flat(row['target'])
     if previous is not None and (normal_status(status)!=normal_status(previous['status']) or normal_target(target)!=normal_target(previous['target'])):
      date=iso(row['edition']);text=f'The tracker lists this decision as {status}.'
      if target:text+=f' Its target date is {target}.'
      if previous is not None:text=f'The tracker changes this decision’s status from {previous["status"]} to {status}.' if normal_status(status)!=normal_status(previous['status']) else f'The tracker changes this decision’s target date from {previous["target"]} to {target}.'
-     events.append({'date':date,'type':'status','key':key,'text':text,'evidenceText':f'Status: {status}\nTarget Date: {target}','edition':row['edition'],'pages':row['pages'],'dateNote':'This is the date of the tracker edition, not a confirmed date that work finished.'})
+     events.append({'date':date,'type':'status','key':row['key'],'text':text,'evidenceText':f'Status: {status}\nTarget Date: {target}','edition':row['edition'],'pages':row['pages'],'dateNote':'This is the date of the tracker edition, not a confirmed date that work finished.'})
     previous=row
    dated_fingerprints={fingerprint(v['text']) for vs in notes.values() for v in vs if not v['dateNote']}
    seen_undated=set()
@@ -167,7 +178,7 @@ def model():
     if not versions:continue
     seen_undated.update(fingerprint(v['text']) for v in versions if 'no separate date' in v['dateNote'])
     chosen=versions[-1]
-    events.append({'date':date,'type':'note','key':key,'text':chosen['text'],'evidenceText':chosen['raw'],'edition':chosen['edition'],'pages':chosen['pages'],'dateNote':chosen['dateNote'],'versions':versions[:-1]})
+    events.append({'date':date,'type':'note','key':chosen['sourceKey'],'text':chosen['text'],'evidenceText':chosen['raw'],'edition':chosen['edition'],'pages':chosen['pages'],'dateNote':chosen['dateNote'],'versions':versions[:-1]})
   events.sort(key=lambda e:(e['date'],{'decision':0,'note':1,'status':2}[e['type']],e['key']))
   # One dot per date; all decisions and notes for that date remain selectable inside its reader.
   days=collections.defaultdict(list)
@@ -269,7 +280,7 @@ def compile_site(m):
  for item in m['issues']:
   rows=item['rows'];keys=item['keys'];latest_by_key={}
   for row in rows:
-   rowid=row['edition']+':'+row['key'];rawrows[rowid]=row;latest_by_key[row['key']]=row
+   rowid=row['edition']+':'+row['key'];rawrows[rowid]=row;latest_by_key[identity(row['key'])]=row
   lead=next((editorial[k] for k in keys if k in editorial),None)
   if not lead:raise ValueError('Missing editorial '+str(keys))
   short,nav,description=GROUP_COPY.get(item['id'],(lead['short'],lead['description'],lead['description']))
@@ -280,7 +291,7 @@ def compile_site(m):
   else:
    states=[normal_status(row['status']) for row in latest_by_key.values()]
    status='Completed' if all(s=='completed' for s in states) else 'In progress' if any(s.startswith('inprogress') for s in states) else 'Outstanding' if 'outstanding' in states else flat(rows[-1]['status'])
-   if len(keys)>1 and status=='Completed':status='Tasks marked Completed'
+   if len(latest_by_key)>1 and status=='Completed':status='Tasks marked Completed'
   events=[]
   for day in item['days']:
    entries=[]
@@ -289,8 +300,8 @@ def compile_site(m):
     if e['type']=='decision':
      copy=editorial.get(e['key'])
      if not copy:
-      missing_decisions[e['key']]={'key':e['key'],'resolution':e['text'],'title':latest_by_key[e['key']]['title']}
-      copy={'title':latest_by_key[e['key']]['title'],'decisionSummary':e['text']}
+      missing_decisions[e['key']]={'key':e['key'],'resolution':e['text'],'title':latest_by_key[identity(e['key'])]['title']}
+      copy={'title':latest_by_key[identity(e['key'])]['title'],'decisionSummary':e['text']}
      title=copy['title'];text=copy['decisionSummary'];kind='decision';label=f'Minute item {e["key"]} — Council wording'
     elif e['type']=='note':
      copy=note_editorial[note_binding(e['key'],e['date'],e['text'])]
@@ -308,7 +319,7 @@ def compile_site(m):
   verification=[v for v in load(ROOT/'historical-minutes-verification.json') if any(k in keys for k in v['sourceKeys'])] if (ROOT/'historical-minutes-verification.json').exists() else []
   if '67+68/2024' in keys:context.append('The tracker reproduces the foreshadowed Children and Families motion. The adopted minutes confirm the strategy decision as 67/2024 and the separate childcare tender/report decision as 68/2024.')
   if item['id']=='market-square':context.append('Earlier report and advice tasks were marked Completed. The later task to appoint a manager remains In Progress; a completed report does not confirm that the lifts are reliable.')
-  if '1/2026' in keys:context.append('The October PDF labels the 24 September smart-glasses decision “1”. This site preserves that source identifier rather than silently replacing it.')
+  if '1/2026' in keys:context.append('The October tracker labels the 24 September smart-glasses decision “1”. The November tracker and adopted September minutes identify it as 215/2026. This page keeps one history and preserves both source identifiers and original wording. The tracker’s Completed label does not confirm that conditions of entry are already in force; the November comment aims for early 2027.')
   if any(k in keys for k in ['28/2026','77/2026']):context.append('The report title says Austin Crescent, while the resolution text says Austin Street. The Council wording below is preserved as published.')
   if '199/2023' in keys:context.append('The tracker labels the October 2023 Canberra Avenue closure decision 199/2023. The adopted minutes identify it as 200/2023; 199 is a procedural motion. The original tracker wording is retained.')
   if any(k.endswith('/2023') for k in keys):context.append('The September 2023 tracker attachment is unavailable from Council’s official link. December 2023 links to the same PDF as November. Available later records retain some earlier dated comments; no missing update has been invented.')

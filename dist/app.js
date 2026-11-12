@@ -4,7 +4,7 @@ const announcement = document.querySelector('#announcement');
 const reducedMedia = matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
 const mobileLayout = matchMedia('(max-width: 760px)');
-const REFERENCE_DATE = '2026-10-22';
+const REFERENCE_DATE = '2026-11-19';
 const META = Object.fromEntries(ISSUES.map(issue=>[issue.id,issue.meta]));
 const paths = {
   search:'m20 20-4.6-4.6M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0',

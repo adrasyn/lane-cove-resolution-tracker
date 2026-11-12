@@ -83,5 +83,64 @@
     "finding": "The unnumbered tracker row is resolution 96/2024. Carried 8–0 with Councillor Bryla absent. This is the six-part defer/workshop/changes/review/KPI/legal-advice decision, not a new 2025 decision.",
     "adoptedResolution": "RESOLVED on the motion moved by Councillor Bennison and seconded by Councillor Brooks-Horn that Council: 1. defer consideration of the report to the June Council Meeting; 2. conduct a Councillor Workshop in June for the purpose of further Councillor consultation on any proposed changes to clauses to the draft policy; 3. request Councillors to submit any proposed changes to clauses to the draft policy by close of business 31 May 2024; 4. review the policy within 6 months of implementation, identifying any process flows or other aspects that could be improved upon to ensure clear and effective communication of information, or to update any processes that may have changed since implementing of the policy; 5. prior to the proposed 6 monthly report mentioned in the policy, a report is to come back to Council proposing the KPI indicators to be reported on; and 6. obtain legal advice in respect of any proposed changes to clauses in the draft policy .",
     "related2026Key": "138/2025"
+  },
+  {
+    "sourceKeys": [
+      "1/2026",
+      "215/2026"
+    ],
+    "canonicalKeys": [
+      "215/2026"
+    ],
+    "meeting": "2026-09-24",
+    "minutes": "https://lanecove.infocouncil.biz/Open/2026/09/CNL_24092026_MIN_WEB.htm",
+    "minutes_pdf": "https://lanecove.infocouncil.biz/Open/2026/09/CNL_24092026_MIN.PDF",
+    "pages": [
+      9
+    ],
+    "finding": "The adopted minutes identify the seven-clause smart-glasses decision as 215. The October tracker prints 1; the November tracker prints 215 with the same meeting, title and resolution. Combine only this verified identifier correction, preserving both physical keys and the existing resolution-1-2026 route."
+  },
+  {
+    "sourceKeys": [
+      "185/2025",
+      "71/2026",
+      "246/2026"
+    ],
+    "canonicalKeys": [
+      "246/2026"
+    ],
+    "meeting": "2026-10-22",
+    "minutes": "https://lanecove.infocouncil.biz/Open/2026/10/CNL_22102026_MIN_WEB.htm",
+    "minutes_pdf": "https://lanecove.infocouncil.biz/Open/2026/10/CNL_22102026_MIN.PDF",
+    "pages": [
+      8
+    ],
+    "finding": "246 adopts the continued three-year phased multi-unit food-waste rollout, carried 7–1. The foreshadowed alternative was not considered. The October agenda purpose (page 40) explicitly connects this six-month service report to 185/2025 and 71/2026.",
+    "relationshipAgenda": "https://lanecove.infocouncil.biz/Open/2026/10/CNL_22102026_AGN.PDF",
+    "relationshipPages": [
+      40,
+      41
+    ]
+  },
+  {
+    "sourceKeys": [
+      "152/2026",
+      "241/2026"
+    ],
+    "canonicalKeys": [
+      "241/2026"
+    ],
+    "meeting": "2026-10-22",
+    "minutes": "https://lanecove.infocouncil.biz/Open/2026/10/CNL_22102026_MIN_WEB.htm",
+    "minutes_pdf": "https://lanecove.infocouncil.biz/Open/2026/10/CNL_22102026_MIN.PDF",
+    "pages": [
+      6
+    ],
+    "finding": "241 authorises the Mayor to sign the Global Urban Data Centres Pact, publish it and write to NSROC mayors, carried 8–0. The October agenda purpose (page 17) explicitly identifies this as the response to 152/2026.",
+    "relationshipAgenda": "https://lanecove.infocouncil.biz/Open/2026/10/CNL_22102026_AGN.PDF",
+    "relationshipPages": [
+      17,
+      18
+    ]
   }
 ]

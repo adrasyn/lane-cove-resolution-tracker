@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "through": "2026-10-22",
+  "through": "2026-11-19",
   "membershipPolicy": "Retain every minute item appearing in a 2026 tracker and related historical decisions; new 2027 scope requires review.",
   "minuteItems": [
     "1/2026",
@@ -107,6 +107,7 @@
     "210/2026",
     "213/2026",
     "214/2026",
+    "215/2026",
     "216/2026",
     "217/2026",
     "218/2025",
@@ -128,9 +129,21 @@
     "229/2026",
     "23/2026",
     "230/2026",
+    "232/2026",
     "234/2025",
+    "235/2026",
+    "236/2026",
     "239/2025",
+    "239/2026",
     "24/2026",
+    "240/2026",
+    "241/2026",
+    "242/2026",
+    "243/2026",
+    "244/2026",
+    "245/2026",
+    "246/2026",
+    "247/2026",
     "25/2026",
     "251/2024",
     "251/2025",
@@ -282,6 +295,11 @@
       "sha256": "dafdb80caa8c9b4b87f1ee1fce675cb30f75f092344faccf186122d080afe5e5"
     },
     {
+      "edition": "19112026",
+      "rows": 55,
+      "sha256": "0857d720b8a1ac7b9fa2c16d35650f86a0a31092433dd721ce23c636a819bdea"
+    },
+    {
       "edition": "20022025",
       "rows": 42,
       "sha256": "3e450e5cba965b43e19f7958ca596e87fa66fefcf4e2ed91d8c4dbf95874a4c8"
@@ -412,5 +430,5 @@
       "sha256": "eeb5c520a22ebec11540f3a40ebfdbba8a7cf0ab5f5eba25d4eb37dae868489b"
     }
   ],
-  "physicalRows": 1814
+  "physicalRows": 1869
 }

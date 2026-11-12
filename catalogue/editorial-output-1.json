@@ -878,5 +878,101 @@
     "decisionSummary": "Council agreed to conduct the Deputy Mayor election for a one-year term ending September 2027 under the Local Government General Regulation.",
     "category": "Council & governance",
     "symbol": "update"
+  },
+  "247/2026": {
+    "short": "September Local Transport Forum recommendations",
+    "title": "September Local Transport Forum recommendations",
+    "description": "Council adopts the recommendations from the Local Transport Forum meeting of 15 September 2026.",
+    "decisionSummary": "Council adopted the recommendations in the minutes of the 15 September 2026 Lane Cove Local Transport Forum, as set out in attachment AT-2.",
+    "category": "Roads & transport",
+    "symbol": "road"
+  },
+  "246/2026": {
+    "short": "Apartment food-waste rollout continues",
+    "title": "Apartment food-waste rollout continues",
+    "description": "Council is continuing the phased food-waste service rollout to apartment buildings.",
+    "decisionSummary": "Council noted the six-month service report and agreed to continue the phased rollout to multi-unit dwellings over the next three years, with engagement and arrangements tailored to each site. It will seek site-specific NSW EPA exemptions where needed.",
+    "category": "Parks & environment",
+    "symbol": "leaf"
+  },
+  "245/2026": {
+    "short": "Disclosure of interests & designated positions",
+    "title": "Disclosure of interests & designated positions",
+    "description": "Council tables annual interest returns and identifies the positions covered by disclosure requirements.",
+    "decisionSummary": "Council noted the 2025/26 interest returns for councillors, Audit, Risk and Improvement Committee members and designated persons. It adopted the list of designated-person positions for 2026/27.",
+    "category": "Council & governance",
+    "symbol": "council"
+  },
+  "244/2026": {
+    "short": "Audit committee 2025/26 Annual Report",
+    "title": "Audit committee 2025/26 Annual Report",
+    "description": "Council receives the Audit, Risk and Improvement Committee’s annual report.",
+    "decisionSummary": "Council received and noted the Audit, Risk and Improvement Committee 2025/26 Annual Report.",
+    "category": "Council & governance",
+    "symbol": "council"
+  },
+  "243/2026": {
+    "short": "2025/26 financial statements adopted",
+    "title": "2025/26 financial statements adopted",
+    "description": "Council adopts its annual financial statements, with public exhibition and reporting to the Office of Local Government.",
+    "decisionSummary": "Council adopted the 2025/26 General Purpose Financial Statements and Special Schedules, authorised the required signatures and lodgement with the Office of Local Government by 31 October, and noted public exhibition. The Audit Office is to be invited to present its reports at the 19 November Council meeting.",
+    "category": "Council & governance",
+    "symbol": "council"
+  },
+  "242/2026": {
+    "short": "Governance health check & action plans",
+    "title": "Governance health check & action plans",
+    "description": "Council is responding to a governance review with annual action plans and quarterly progress reporting.",
+    "decisionSummary": "Council received the Morrison Low governance review and noted its improvement roadmap. The General Manager is to prepare an annual plan identifying priority actions and responsible officers, with the plan and quarterly updates provided to the Audit, Risk and Improvement Committee and councillors.",
+    "category": "Council & governance",
+    "symbol": "council"
+  },
+  "241/2026": {
+    "short": "Global Urban Data Centres Pact",
+    "title": "Global Urban Data Centres Pact",
+    "description": "Council will sign an international data-centre pact and encourage other local mayors to participate.",
+    "decisionSummary": "Council authorised the Mayor to sign the C40 Cities Global Urban Data Centres Pact, agreed to publish it on Council’s website and to encourage other NSROC mayors to consider signing.",
+    "category": "Council & governance",
+    "symbol": "council"
+  },
+  "240/2026": {
+    "short": "Internal audit & risk management attestation",
+    "title": "Internal audit & risk management attestation",
+    "description": "Council receives the General Manager’s annual internal audit and risk management statement.",
+    "decisionSummary": "Council received and noted the General Manager’s internal audit and risk management attestation statement for the 2025/26 financial year.",
+    "category": "Council & governance",
+    "symbol": "council"
+  },
+  "239/2026": {
+    "short": "Data-centre location requirements advocacy",
+    "title": "Data-centre location requirements advocacy",
+    "description": "Council is developing a position on NSW data-centre locations, assessment criteria and their effects on communities.",
+    "decisionSummary": "Council requested a draft advocacy position for the February meeting on statewide data-centre planning rules, including compatibility with nearby uses, environmental impacts, infrastructure and amenity. The General Manager will prepare it with the Mayor and Deputy Mayor. Subject to endorsement, Council will write to NSW ministers and seek support from other councils through an open letter.",
+    "category": "Planning & housing",
+    "symbol": "building"
+  },
+  "236/2026": {
+    "short": "General Manager’s 2026/27 performance agreement",
+    "title": "General Manager’s 2026/27 performance agreement",
+    "description": "Council receives the report on the General Manager’s performance agreement for 2026/27.",
+    "decisionSummary": "Council received and noted the Mayoral report on the General Manager’s Performance Agreement for 2026/27.",
+    "category": "Council & governance",
+    "symbol": "council"
+  },
+  "235/2026": {
+    "short": "Recognition for spring community events",
+    "title": "Recognition for spring community events",
+    "description": "Council recognises the community members and staff who helped deliver recent local events.",
+    "decisionSummary": "Council acknowledged and celebrated the contributions of community members and Council staff to recent events for the wider community.",
+    "category": "Community & services",
+    "symbol": "community"
+  },
+  "232/2026": {
+    "short": "Councillor Bennison’s leave of absence",
+    "title": "Councillor Bennison’s leave of absence",
+    "description": "Council approves leave for three Council meetings in late 2026.",
+    "decisionSummary": "Council accepted Councillor Bennison’s request for leave on medical grounds for the 22 October, 19 November and 10 December 2026 Council meetings.",
+    "category": "Council & governance",
+    "symbol": "council"
   }
 }

@@ -9,10 +9,10 @@ function productionFunction(name,globals={}){
 }
 const filter=productionFunction('filterIssues',{META:meta});
 const categories=new Set(issues.map(issue=>issue.category));
-assert.equal(filter(issues,'',categories).length,165);
+assert.equal(filter(issues,'',categories).length,175);
 assert.equal(filter(issues,'',new Set()).length,0);
 const facilities=filter(issues,'',new Set(['Facilities & places']));
-assert.ok(facilities.length>0&&facilities.length<165);
+assert.ok(facilities.length>0&&facilities.length<175);
 assert.ok(facilities.every(issue=>issue.category==='Facilities & places'));
 assert.ok(filter(issues,'market square',new Set(['Facilities & places'])).some(issue=>issue.id==='market-square'));
 assert.equal(filter(issues,'market square',new Set(['Roads & transport'])).length,0);
@@ -43,16 +43,16 @@ const tags=productionFunction('renderResolutionTags',{resolutionBadge:badge});
 const renderRows=productionFunction('renderDesktopUpdates',{META:meta,escapeText:s=>String(s),formatDate:d=>d});
 const square=issues.find(issue=>issue.id==='market-square');
 const rows=renderRows(square);
-assert.equal((rows.match(/class="update-row"/g)||[]).length,19);
+assert.equal((rows.match(/class="update-row"/g)||[]).length,20);
 assert.ok(rows.indexOf('2026-10-14')<rows.indexOf('2026-09-17'),'Latest updates must come first');
-assert.ok(rows.indexOf('id="row-18"')<rows.indexOf('id="row-0"'),'Row indices must still match chronological dots');
+assert.ok(rows.indexOf('id="row-19"')<rows.indexOf('id="row-0"'),'Row indices must still match chronological dots');
 const food=issues.find(issue=>issue.id==='food-scraps');
 const foodRows=renderRows(food);
 assert.ok(!foodRows.includes('resolution-tag'),'Desktop table headings must stay free of minute-item labels');
 const sameDay=food.events.find(event=>event.date==='2026-10-22');
-assert.equal((tags(food,sameDay).match(/class="resolution-tag /g)||[]).length,2,'A shared date must show both resolutions');
+assert.equal((tags(food,sameDay).match(/class="resolution-tag /g)||[]).length,3,'A shared date must show both status changes and the new rollout decision');
 const classes=food.resolutions.split(' → ').map(number=>badge(food,number).match(/resolution-color-\d+/)[0]);
-assert.equal(new Set(classes).size,4,'Each resolution within a group must have its own outline colour');
+assert.equal(new Set(classes).size,5,'Each resolution within a group must have its own outline colour');
 assert.equal(tags({resolutions:'1/2026'}, {entries:[{resolution:'1/2026'}]}),'','Single-resolution rows need no repeated badge');
 const renderEntry=productionFunction('renderReaderEntry',{
  VERBATIM:{sample:{text:'Council source text',label:'Minute item',edition:'sample',pages:[]}},

@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "edition": "19112026",
+  "firstSeenAt": "2026-11-12T20:16:06.695164+00:00",
+  "source": {
+    "date": "19112026",
+    "agenda": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_AGN_AT.HTM",
+    "source": "https://ecouncil.lanecove.nsw.gov.au/trim/GenDocLink.asp?RecId=88188/26",
+    "pdf_url": "https://ecouncil.lanecove.nsw.gov.au/TRIM/documents_TE/753473550/TRIM_Resolution%20Tracker%20for%20Council%20meeting%2019%20November%202026_2064907.PDF",
+    "pages": 57,
+    "sha256": "ab81840a5e5170e286ecdf2cd71d26b9351a49c066d6239294c8b323cbce0da9",
+    "result": "new"
+  },
+  "supersededHash": null,
+  "extraction": {
+    "rows": 55,
+    "pages": 57,
+    "warnings": [],
+    "visualReview": "All 57 physical pages, including continuation rows and original table columns."
+  },
+  "preservation": {
+    "priorScopedRowsUnchanged": 901,
+    "priorRoutesRetained": 165,
+    "priorQuotationsRetained": true,
+    "priorSourceFileHashesUnchanged": true
+  },
+  "changes": {
+    "newAdoptedDecisions": 12,
+    "correctedSourceIdentifier": {
+      "from": "1/2026",
+      "to": "215/2026",
+      "route": "resolution-1-2026",
+      "adoptedMinutes": "https://lanecove.infocouncil.biz/Open/2026/09/CNL_24092026_MIN.PDF",
+      "page": 9
+    },
+    "reviewedOfficerCommentBindings": 50,
+    "supersededEditorialBindings": 5,
+    "newIssuePages": 10,
+    "removedRowsDoNotImplyCompletion": true
+  },
+  "relationshipEvidence": [
+    {
+      "sourceKeys": [
+        "1/2026",
+        "215/2026"
+      ],
+      "canonicalKeys": [
+        "215/2026"
+      ],
+      "meeting": "2026-09-24",
+      "minutes": "https://lanecove.infocouncil.biz/Open/2026/09/CNL_24092026_MIN_WEB.htm",
+      "minutes_pdf": "https://lanecove.infocouncil.biz/Open/2026/09/CNL_24092026_MIN.PDF",
+      "pages": [
+        9
+      ],
+      "finding": "The adopted minutes identify the seven-clause smart-glasses decision as 215. The October tracker prints 1; the November tracker prints 215 with the same meeting, title and resolution. Combine only this verified identifier correction, preserving both physical keys and the existing resolution-1-2026 route."
+    },
+    {
+      "sourceKeys": [
+        "185/2025",
+        "71/2026",
+        "246/2026"
+      ],
+      "canonicalKeys": [
+        "246/2026"
+      ],
+      "meeting": "2026-10-22",
+      "minutes": "https://lanecove.infocouncil.biz/Open/2026/10/CNL_22102026_MIN_WEB.htm",
+      "minutes_pdf": "https://lanecove.infocouncil.biz/Open/2026/10/CNL_22102026_MIN.PDF",
+      "pages": [
+        8
+      ],
+      "finding": "246 adopts the continued three-year phased multi-unit food-waste rollout, carried 7–1. The foreshadowed alternative was not considered. The October agenda purpose (page 40) explicitly connects this six-month service report to 185/2025 and 71/2026.",
+      "relationshipAgenda": "https://lanecove.infocouncil.biz/Open/2026/10/CNL_22102026_AGN.PDF",
+      "relationshipPages": [
+        40,
+        41
+      ]
+    },
+    {
+      "sourceKeys": [
+        "152/2026",
+        "241/2026"
+      ],
+      "canonicalKeys": [
+        "241/2026"
+      ],
+      "meeting": "2026-10-22",
+      "minutes": "https://lanecove.infocouncil.biz/Open/2026/10/CNL_22102026_MIN_WEB.htm",
+      "minutes_pdf": "https://lanecove.infocouncil.biz/Open/2026/10/CNL_22102026_MIN.PDF",
+      "pages": [
+        6
+      ],
+      "finding": "241 authorises the Mayor to sign the Global Urban Data Centres Pact, publish it and write to NSROC mayors, carried 8–0. The October agenda purpose (page 17) explicitly identifies this as the response to 152/2026.",
+      "relationshipAgenda": "https://lanecove.infocouncil.biz/Open/2026/10/CNL_22102026_AGN.PDF",
+      "relationshipPages": [
+        17,
+        18
+      ]
+    }
+  ],
+  "supportingPdfHashes": {
+    "september-minutes.pdf": "d525fa5d8541042813d77bbe7542810c1eea2a8ce2dcb3ccd430eb4b50530d38",
+    "october-minutes.pdf": "4cc4b616286d898386b32ef8e8fae0e1052a55603b0afc96fcaf4db5dc97ead7",
+    "october-agenda.pdf": "685d364f986a8044e6f357154b4e5f686c5d0ed3e394345fd35d6e9a0101ac43"
+  },
+  "reviewAudit": "catalogue/november-2026-summary-review.json",
+  "validation": {
+    "unitTests": 57,
+    "catalogueProvenance": "passed",
+    "routeMotion": "passed",
+    "sourceLinks": "38 editions passed",
+    "browsingAndJavascript": "passed",
+    "desktopBrowser": "Food scraps, new data-centre advocacy page, homepage date and 175-issue count checked in local IAB.",
+    "mobileBrowser": "390 × 844 viewport; corrected smart-glasses timeline newest first, 12 November inline summary opens, document width 390 and reader within viewport. Viewport reset after check.",
+    "pdfSha256Verified": true,
+    "unresolvedReviewItems": []
+  }
+}
