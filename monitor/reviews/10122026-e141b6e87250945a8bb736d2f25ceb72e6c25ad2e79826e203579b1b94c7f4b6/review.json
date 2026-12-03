@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "status": "pending-review-not-accepted",
+  "edition": "10122026",
+  "firstSeenAt": "2026-12-03T20:17:28.848640+00:00",
+  "source": {
+    "date": "10122026",
+    "agenda": "https://lanecove.infocouncil.biz/Open/2026/12/CNL_10122026_AGN.HTM",
+    "source": "https://ecouncil.lanecove.nsw.gov.au/trim/GenDocLink.asp?RecId=93774/26",
+    "pdf_url": "https://ecouncil.lanecove.nsw.gov.au/TRIM/documents_TE/232568454/TRIM_Resolution%20Tracker%20for%20Council%20meeting%2010%20December%202026_2071157.PDF",
+    "pages": 60,
+    "sha256": "e141b6e87250945a8bb736d2f25ceb72e6c25ad2e79826e203579b1b94c7f4b6",
+    "result": "new"
+  },
+  "extraction": {
+    "rows": 56,
+    "pages": 60,
+    "warnings": [
+      {
+        "warning": "Duplicate keys",
+        "keys": [
+          "26/2026",
+          "25/2026"
+        ]
+      }
+    ],
+    "exitCode": 2
+  },
+  "physicalReview": {
+    "pagesInspected": [
+      8,
+      9,
+      10
+    ],
+    "finding": "The rendered PDF itself prints 26 for four distinct November decisions, 25 for two others, and 2 for the Disability Inclusion/Access proposal. These are not OCR/extractor truncations. Page 11 was rendered but not visually reviewed. Full edition physical review has not been completed."
+  },
+  "ambiguousRows": [
+    {
+      "printedMinute": 26,
+      "derivedKey": "26/2026",
+      "meeting": "2026-11-19",
+      "title": "Public Exhibition - Draft Use of Artificial Intelligence (AI) Policy",
+      "pages": [
+        8
+      ]
+    },
+    {
+      "printedMinute": 26,
+      "derivedKey": "26/2026",
+      "meeting": "2026-11-19",
+      "title": "2026 Annual Community Satisfaction Survey Results",
+      "pages": [
+        8
+      ]
+    },
+    {
+      "printedMinute": 26,
+      "derivedKey": "26/2026",
+      "meeting": "2026-11-19",
+      "title": "Schedule of Ordinary Council Meetings and Public Forums for 2027",
+      "pages": [
+        8
+      ]
+    },
+    {
+      "printedMinute": 26,
+      "derivedKey": "26/2026",
+      "meeting": "2026-11-19",
+      "title": "Draft Audit and Risk Committee (ARIC) Minutes - 29 September 2026",
+      "pages": [
+        9
+      ]
+    },
+    {
+      "printedMinute": 25,
+      "derivedKey": "25/2026",
+      "meeting": "2026-11-19",
+      "title": "Mayoral Minute - Kindy Cove 50th Anniversary Milestone",
+      "pages": [
+        9
+      ]
+    },
+    {
+      "printedMinute": 25,
+      "derivedKey": "25/2026",
+      "meeting": "2026-11-19",
+      "title": "Mayoral Minute - Infrastructure Contributions",
+      "pages": [
+        9,
+        10
+      ]
+    },
+    {
+      "printedMinute": 2,
+      "derivedKey": "2/2026",
+      "meeting": "2026-11-19",
+      "title": "Public Exhibition - Draft Disability Inclusion Access Plan and Draft Disability Access Policy",
+      "pages": [
+        10,
+        11
+      ]
+    }
+  ],
+  "existingConflicts": [
+    {
+      "printedKey": "25/2026",
+      "existingMeeting": "2026-02-19",
+      "existingTitle": "Public Exhibition - Draft Electric Vehicle Charging Infrastructure Policy",
+      "existingIssue": "ev-charging-policy"
+    },
+    {
+      "printedKey": "26/2026",
+      "existingMeeting": "2026-02-19",
+      "existingTitle": "Draft Sydney Plan - Public Exhibition",
+      "existingIssue": "resolution-26-2026"
+    }
+  ],
+  "requiredReview": [
+    "Verify each affected identity against officially adopted 19 November minutes or a corrected tracker; do not infer missing digits from row order.",
+    "If identities are verified, design an edition/row-specific mapping that preserves the printed identifiers and avoids a global 25/2026 or 26/2026 alias.",
+    "Review every physical page and continuation, all new/revised notes and adopted decision wording, then exact-source summaries and issue links.",
+    "Independently derive release inventory and coverage; accept baseline only after full validation."
+  ],
+  "acceptance": {
+    "baselineAdvanced": false,
+    "catalogueChanged": false,
+    "distChanged": false,
+    "productionPublished": false
+  },
+  "additionalSourceLookup": {
+    "pythonUrllibAgenda": "403 Forbidden",
+    "curlAgenda": "succeeded; original discovery and PDF downloads had no errors",
+    "adoptedMinutes": "not yet verified"
+  },
+  "validation": {
+    "unitTests": 57,
+    "catalogueProvenance": "passed",
+    "routeMotion": "passed",
+    "sourceLinks": "38 accepted editions passed",
+    "browsingAndJavascript": "passed",
+    "acceptedPathsUnchanged": true,
+    "scope": "Existing accepted release only; not acceptance of the proposed December records."
+  }
+}
