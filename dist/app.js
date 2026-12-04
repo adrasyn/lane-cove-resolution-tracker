@@ -4,7 +4,7 @@ const announcement = document.querySelector('#announcement');
 const reducedMedia = matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
 const mobileLayout = matchMedia('(max-width: 760px)');
-const REFERENCE_DATE = '2026-11-19';
+const REFERENCE_DATE = '2026-12-10';
 const META = Object.fromEntries(ISSUES.map(issue=>[issue.id,issue.meta]));
 const paths = {
   search:'m20 20-4.6-4.6M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0',
@@ -174,7 +174,7 @@ function placeReader(){
 }
 function renderCheck(id){
   const row=RECORDS[id],doc=TRACKERS[row.edition];
-  return `<div class="monthly-row"><time datetime="${doc.iso}">${formatDate(doc.iso,true)}</time><div><strong>Minute item ${escapeText(row.key)} · ${escapeText(row.status)}</strong>${row.sourceIdentifier?`<p>${escapeText(row.sourceIdentifier)}; matched using the report title and meeting date.</p>`:''}<p>Target date in this edition: ${escapeText(row.target||'Not given')}.</p><details class="source-row"><summary>Read the complete tracker entry</summary><p>${escapeText(row.title)}</p><h4>Council resolution</h4><blockquote>${escapeText(row.resolution)}</blockquote><h4>Officer comments</h4><blockquote>${escapeText(row.comments||'No comment recorded.')}</blockquote></details>${sourceLink(row.edition,row.pages,'View this tracker')}</div></div>`;
+  return `<div class="monthly-row"><time datetime="${doc.iso}">${formatDate(doc.iso,true)}</time><div><strong>Minute item ${escapeText(row.key)} · ${escapeText(row.status)}</strong>${row.sourceIdentifier?`<p>${escapeText(row.sourceIdentifier)}${row.printedMinuteItem?'':'; matched using the report title and meeting date.'}</p>`:''}<p>Target date in this edition: ${escapeText(row.target||'Not given')}.</p><details class="source-row"><summary>Read the complete tracker entry</summary><p>${escapeText(row.title)}</p><h4>Council resolution</h4><blockquote>${escapeText(row.resolution)}</blockquote><h4>Officer comments</h4><blockquote>${escapeText(row.comments||'No comment recorded.')}</blockquote></details>${sourceLink(row.edition,row.pages,'View this tracker')}</div></div>`;
 }
 function renderReaderEntry(entry,multiple=false){
   const evidence=VERBATIM[entry.evidence];

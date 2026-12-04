@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "edition": "10122026",
+  "firstSeenAt": "2026-12-03T20:17:28.848640+00:00",
+  "recheckedAt": "2026-12-03T23:58:43.072327+00:00",
+  "source": {
+    "date": "10122026",
+    "agenda": "https://lanecove.infocouncil.biz/Open/2026/12/CNL_10122026_AGN.HTM",
+    "source": "https://ecouncil.lanecove.nsw.gov.au/trim/GenDocLink.asp?RecId=93774/26",
+    "pdf_url": "https://ecouncil.lanecove.nsw.gov.au/TRIM/documents_TE/251027369/TRIM_Resolution%20Tracker%20for%20Council%20meeting%2010%20December%202026_2071157.PDF",
+    "pages": 60,
+    "sha256": "e141b6e87250945a8bb736d2f25ceb72e6c25ad2e79826e203579b1b94c7f4b6",
+    "result": "new"
+  },
+  "supersededHash": null,
+  "extraction": {
+    "rows": 56,
+    "pages": 60,
+    "originalWarningsRetained": [
+      {
+        "warning": "Duplicate keys",
+        "keys": [
+          "26/2026",
+          "25/2026"
+        ]
+      }
+    ],
+    "warningResolution": "Seven incomplete printed identifiers were verified against the adopted 19 November minutes; normalized keys are unique. Every other extracted field remains byte-for-byte equal to the unmodified proposed rows.",
+    "visualReview": "All 60 physical pages and continuations inspected in rendered contact sheets; source identifier pages 8–10 and adopted-minute pages 4, 6–12 inspected directly."
+  },
+  "identifierVerification": "catalogue/identifier-verifications.json",
+  "adoptedDecisionVerification": [
+    {
+      "minuteItem": "277/2026",
+      "fullAdoptedResolutionMatch": true
+    },
+    {
+      "minuteItem": "276/2026",
+      "fullAdoptedResolutionMatch": true
+    },
+    {
+      "minuteItem": "275/2026",
+      "fullAdoptedResolutionMatch": true
+    },
+    {
+      "minuteItem": "274/2026",
+      "fullAdoptedResolutionMatch": true
+    },
+    {
+      "minuteItem": "273/2026",
+      "fullAdoptedResolutionMatch": true
+    },
+    {
+      "minuteItem": "272/2026",
+      "fullAdoptedResolutionMatch": true
+    },
+    {
+      "minuteItem": "270/2026",
+      "fullAdoptedResolutionMatch": true
+    },
+    {
+      "minuteItem": "269/2026",
+      "fullAdoptedResolutionMatch": true
+    },
+    {
+      "minuteItem": "268/2026",
+      "fullAdoptedResolutionMatch": true
+    },
+    {
+      "minuteItem": "267/2026",
+      "fullAdoptedResolutionMatch": true
+    },
+    {
+      "minuteItem": "264/2026",
+      "fullAdoptedResolutionMatch": true
+    },
+    {
+      "minuteItem": "263/2026",
+      "fullAdoptedResolutionMatch": true
+    },
+    {
+      "minuteItem": "260/2026",
+      "fullAdoptedResolutionMatch": true
+    },
+    {
+      "minuteItem": "254/2026",
+      "fullAdoptedResolutionMatch": true
+    },
+    {
+      "minuteItem": "261/2026",
+      "fullAdoptedResolutionMatch": true
+    },
+    {
+      "minuteItem": "262/2026",
+      "fullAdoptedResolutionMatch": true
+    },
+    {
+      "minuteItem": "265/2026",
+      "fullAdoptedResolutionMatch": true
+    },
+    {
+      "minuteItem": "266/2026",
+      "fullAdoptedResolutionMatch": true
+    },
+    {
+      "minuteItem": "256/2026",
+      "fullAdoptedResolutionMatch": true
+    },
+    {
+      "minuteItem": "257/2026",
+      "fullAdoptedResolutionMatch": true
+    },
+    {
+      "minuteItem": "271/2026",
+      "fullAdoptedResolutionMatch": true
+    }
+  ],
+  "preservation": {
+    "priorScopedRowsUnchanged": 956,
+    "priorRoutesRetained": 175,
+    "priorQuotationsRetained": true,
+    "priorSourceFileHashesUnchanged": true,
+    "printedIdentifiersRetained": true
+  },
+  "changes": {
+    "newAdoptedDecisions": 21,
+    "reviewedOfficerCommentBindings": 51,
+    "supersededEditorialBindings": 2,
+    "newIssuePages": 11,
+    "correctedIdentities": 7,
+    "missingRowsDoNotImplyCompletion": true
+  },
+  "coverage": "2026-12-10",
+  "summaryReview": "catalogue/december-2026-summary-review.json",
+  "supportingPdfHashes": {
+    "november-minutes.pdf": "cc6f5a7a53e129147efac885ad8935ae6f92ffc6e6c7f300b61123370ac73db6",
+    "november-agenda.pdf": "6e6b4f8dc5148aa1f3211fbd51af5b71c313545d3d37465a14f235fd5c9d3694"
+  },
+  "validation": {
+    "unitTests": 60,
+    "catalogueProvenance": "passed",
+    "sourceLinks": "39 editions passed",
+    "routeMotion": "passed",
+    "browsingAndJavascript": "passed",
+    "desktopBrowser": "Corrected AI policy page: minute item 261/2026, source explanation and adopted-minute link visible. Homepage shows 186 issues and 10 December edition.",
+    "mobileBrowser": "390×844: disability issue 271/2026 newest first; 1 December inline reader opens; width 390, reader bounds x74–372, no horizontal overflow. Viewport reset.",
+    "unresolvedReviewItems": []
+  },
+  "publication": "Release candidate validated; ordinary main/Pages publishing follows this commit."
+}

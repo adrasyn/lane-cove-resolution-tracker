@@ -142,5 +142,302 @@
       17,
       18
     ]
+  },
+  {
+    "sourceKeys": [
+      "261/2026"
+    ],
+    "canonicalKeys": [
+      "261/2026"
+    ],
+    "meeting": "2026-11-19",
+    "minutes": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_MIN_WEB.htm",
+    "minutes_pdf": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_MIN.PDF",
+    "pages": [
+      6
+    ],
+    "finding": "The December tracker prints 26/2026 for “Public Exhibition - Draft Use of Artificial Intelligence (AI) Policy”. The adopted November minutes confirm 261/2026 with the matching resolution. Keep the printed number as source metadata; do not alias the unrelated February decision."
+  },
+  {
+    "sourceKeys": [
+      "262/2026"
+    ],
+    "canonicalKeys": [
+      "262/2026"
+    ],
+    "meeting": "2026-11-19",
+    "minutes": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_MIN_WEB.htm",
+    "minutes_pdf": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_MIN.PDF",
+    "pages": [
+      7
+    ],
+    "finding": "The December tracker prints 26/2026 for “2026 Annual Community Satisfaction Survey Results”. The adopted November minutes confirm 262/2026 with the matching resolution. Keep the printed number as source metadata; do not alias the unrelated February decision."
+  },
+  {
+    "sourceKeys": [
+      "265/2026"
+    ],
+    "canonicalKeys": [
+      "265/2026"
+    ],
+    "meeting": "2026-11-19",
+    "minutes": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_MIN_WEB.htm",
+    "minutes_pdf": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_MIN.PDF",
+    "pages": [
+      7
+    ],
+    "finding": "The December tracker prints 26/2026 for “Schedule of Ordinary Council Meetings and Public Forums for 2027”. The adopted November minutes confirm 265/2026 with the matching resolution. Keep the printed number as source metadata; do not alias the unrelated February decision."
+  },
+  {
+    "sourceKeys": [
+      "266/2026"
+    ],
+    "canonicalKeys": [
+      "266/2026"
+    ],
+    "meeting": "2026-11-19",
+    "minutes": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_MIN_WEB.htm",
+    "minutes_pdf": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_MIN.PDF",
+    "pages": [
+      8
+    ],
+    "finding": "The December tracker prints 26/2026 for “Draft Audit and Risk Committee (ARIC) Minutes - 29 September 2026”. The adopted November minutes confirm 266/2026 with the matching resolution. Keep the printed number as source metadata; do not alias the unrelated February decision."
+  },
+  {
+    "sourceKeys": [
+      "256/2026"
+    ],
+    "canonicalKeys": [
+      "256/2026"
+    ],
+    "meeting": "2026-11-19",
+    "minutes": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_MIN_WEB.htm",
+    "minutes_pdf": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_MIN.PDF",
+    "pages": [
+      4
+    ],
+    "finding": "The December tracker prints 25/2026 for “Mayoral Minute - Kindy Cove 50th Anniversary Milestone”. The adopted November minutes confirm 256/2026 with the matching resolution. Keep the printed number as source metadata; do not alias the unrelated February decision."
+  },
+  {
+    "sourceKeys": [
+      "257/2026"
+    ],
+    "canonicalKeys": [
+      "257/2026"
+    ],
+    "meeting": "2026-11-19",
+    "minutes": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_MIN_WEB.htm",
+    "minutes_pdf": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_MIN.PDF",
+    "pages": [
+      4
+    ],
+    "finding": "The December tracker prints 25/2026 for “Mayoral Minute - Infrastructure Contributions”. The adopted November minutes confirm 257/2026 with the matching resolution. Keep the printed number as source metadata; do not alias the unrelated February decision."
+  },
+  {
+    "sourceKeys": [
+      "271/2026"
+    ],
+    "canonicalKeys": [
+      "271/2026"
+    ],
+    "meeting": "2026-11-19",
+    "minutes": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_MIN_WEB.htm",
+    "minutes_pdf": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_MIN.PDF",
+    "pages": [
+      9
+    ],
+    "finding": "The December tracker prints 2/2026 for “Public Exhibition - Draft Disability Inclusion Access Plan and Draft Disability Access Policy”. The adopted November minutes confirm 271/2026 with the matching resolution. Keep the printed number as source metadata; do not alias the unrelated February decision."
+  },
+  {
+    "sourceKeys": [
+      "129/2026",
+      "175/2026",
+      "276/2026",
+      "277/2026"
+    ],
+    "canonicalKeys": [
+      "276/2026",
+      "277/2026"
+    ],
+    "meeting": "2026-11-19",
+    "minutes": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_MIN_WEB.htm",
+    "minutes_pdf": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_MIN.PDF",
+    "pages": [
+      11,
+      12
+    ],
+    "finding": "The November agenda explicitly responds to 129/26 and 175/26; adopted minutes confirm 276 and 277. Retain the existing e-bike-safety route.",
+    "relationshipAgenda": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_AGN_AT.PDF",
+    "relationshipPages": [
+      84,
+      91
+    ]
+  },
+  {
+    "sourceKeys": [
+      "255/2024",
+      "275/2026"
+    ],
+    "canonicalKeys": [
+      "275/2026"
+    ],
+    "meeting": "2026-11-19",
+    "minutes": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_MIN_WEB.htm",
+    "minutes_pdf": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_MIN.PDF",
+    "pages": [
+      11
+    ],
+    "finding": "The November agenda explicitly responds to 255/24; the December officer comment on 255 also directs action with 275. Keep one Central Ward study history.",
+    "relationshipAgenda": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_AGN_AT.PDF",
+    "relationshipPages": [
+      80,
+      81
+    ]
+  },
+  {
+    "sourceKeys": [
+      "229/2026",
+      "274/2026"
+    ],
+    "canonicalKeys": [
+      "274/2026"
+    ],
+    "meeting": "2026-11-19",
+    "minutes": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_MIN_WEB.htm",
+    "minutes_pdf": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_MIN.PDF",
+    "pages": [
+      10,
+      11
+    ],
+    "finding": "The report explicitly follows 229/26; adopted 274 adopts the revised Burns Bay masterplan with additional habitat and permeable-court requirements. It also addresses 54/25; keep that broader water-catchment issue separately rather than remove its route.",
+    "relationshipAgenda": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_AGN_AT.PDF",
+    "relationshipPages": [
+      72,
+      73
+    ]
+  },
+  {
+    "sourceKeys": [
+      "189/2026",
+      "273/2026"
+    ],
+    "canonicalKeys": [
+      "273/2026"
+    ],
+    "meeting": "2026-11-19",
+    "minutes": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_MIN_WEB.htm",
+    "minutes_pdf": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_MIN.PDF",
+    "pages": [
+      10
+    ],
+    "finding": "The report explicitly follows the August exhibition of the same Climate Emergency Plan and Outcomes Report; adopted 273 adopts both.",
+    "relationshipAgenda": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_AGN_AT.PDF",
+    "relationshipPages": [
+      67,
+      68
+    ]
+  },
+  {
+    "sourceKeys": [
+      "155/2026",
+      "272/2026"
+    ],
+    "canonicalKeys": [
+      "272/2026"
+    ],
+    "meeting": "2026-11-19",
+    "minutes": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_MIN_WEB.htm",
+    "minutes_pdf": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_MIN.PDF",
+    "pages": [
+      10
+    ],
+    "finding": "Adopted 272 explicitly endorses continuation of actions under 155/26.",
+    "relationshipAgenda": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_AGN_AT.PDF",
+    "relationshipPages": [
+      62
+    ]
+  },
+  {
+    "sourceKeys": [
+      "186/2026",
+      "270/2026"
+    ],
+    "canonicalKeys": [
+      "270/2026"
+    ],
+    "meeting": "2026-11-19",
+    "minutes": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_MIN_WEB.htm",
+    "minutes_pdf": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_MIN.PDF",
+    "pages": [
+      9
+    ],
+    "finding": "The report explicitly follows the 20 August public exhibition of the same CCTV policy; adopted 270 adopts that policy.",
+    "relationshipAgenda": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_AGN_AT.PDF",
+    "relationshipPages": [
+      54,
+      55
+    ]
+  },
+  {
+    "sourceKeys": [
+      "183/2026",
+      "269/2026"
+    ],
+    "canonicalKeys": [
+      "269/2026"
+    ],
+    "meeting": "2026-11-19",
+    "minutes": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_MIN_WEB.htm",
+    "minutes_pdf": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_MIN.PDF",
+    "pages": [
+      9
+    ],
+    "finding": "The report explicitly follows the 20 August public exhibition of the same two Kindy Cove policies; adopted 269 adopts them.",
+    "relationshipAgenda": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_AGN_AT.PDF",
+    "relationshipPages": [
+      51,
+      52
+    ]
+  },
+  {
+    "sourceKeys": [
+      "185/2026",
+      "268/2026"
+    ],
+    "canonicalKeys": [
+      "268/2026"
+    ],
+    "meeting": "2026-11-19",
+    "minutes": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_MIN_WEB.htm",
+    "minutes_pdf": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_MIN.PDF",
+    "pages": [
+      8
+    ],
+    "finding": "The agenda quotes 185/26, including its exhibited $5,000 fee; adopted 268 adopts that fee.",
+    "relationshipAgenda": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_AGN_AT.PDF",
+    "relationshipPages": [
+      48,
+      49
+    ]
+  },
+  {
+    "sourceKeys": [
+      "243/2026",
+      "254/2026"
+    ],
+    "canonicalKeys": [
+      "254/2026"
+    ],
+    "meeting": "2026-11-19",
+    "minutes": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_MIN_WEB.htm",
+    "minutes_pdf": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_MIN.PDF",
+    "pages": [
+      3
+    ],
+    "finding": "The report follows the 22 October adoption of the same 2025/26 audited financial statements; adopted 254 receives them and requests further reporting on submissions.",
+    "relationshipAgenda": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_AGN_AT.PDF",
+    "relationshipPages": [
+      44
+    ]
   }
 ]

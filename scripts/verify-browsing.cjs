@@ -9,10 +9,10 @@ function productionFunction(name,globals={}){
 }
 const filter=productionFunction('filterIssues',{META:meta});
 const categories=new Set(issues.map(issue=>issue.category));
-assert.equal(filter(issues,'',categories).length,175);
+assert.equal(filter(issues,'',categories).length,186);
 assert.equal(filter(issues,'',new Set()).length,0);
 const facilities=filter(issues,'',new Set(['Facilities & places']));
-assert.ok(facilities.length>0&&facilities.length<175);
+assert.ok(facilities.length>0&&facilities.length<186);
 assert.ok(facilities.every(issue=>issue.category==='Facilities & places'));
 assert.ok(filter(issues,'market square',new Set(['Facilities & places'])).some(issue=>issue.id==='market-square'));
 assert.equal(filter(issues,'market square',new Set(['Roads & transport'])).length,0);
@@ -43,7 +43,7 @@ const tags=productionFunction('renderResolutionTags',{resolutionBadge:badge});
 const renderRows=productionFunction('renderDesktopUpdates',{META:meta,escapeText:s=>String(s),formatDate:d=>d});
 const square=issues.find(issue=>issue.id==='market-square');
 const rows=renderRows(square);
-assert.equal((rows.match(/class="update-row"/g)||[]).length,20);
+assert.equal((rows.match(/class="update-row"/g)||[]).length,21);
 assert.ok(rows.indexOf('2026-10-14')<rows.indexOf('2026-09-17'),'Latest updates must come first');
 assert.ok(rows.indexOf('id="row-19"')<rows.indexOf('id="row-0"'),'Row indices must still match chronological dots');
 const food=issues.find(issue=>issue.id==='food-scraps');

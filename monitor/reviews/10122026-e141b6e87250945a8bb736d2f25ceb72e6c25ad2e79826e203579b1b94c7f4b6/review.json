@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "status": "pending-review-not-accepted",
+  "status": "resolved-verified-for-acceptance",
   "edition": "10122026",
   "firstSeenAt": "2026-12-03T20:17:28.848640+00:00",
   "source": {
@@ -25,14 +25,6 @@
       }
     ],
     "exitCode": 2
-  },
-  "physicalReview": {
-    "pagesInspected": [
-      8,
-      9,
-      10
-    ],
-    "finding": "The rendered PDF itself prints 26 for four distinct November decisions, 25 for two others, and 2 for the Disability Inclusion/Access proposal. These are not OCR/extractor truncations. Page 11 was rendered but not visually reviewed. Full edition physical review has not been completed."
   },
   "ambiguousRows": [
     {
@@ -115,30 +107,45 @@
       "existingIssue": "resolution-26-2026"
     }
   ],
-  "requiredReview": [
-    "Verify each affected identity against officially adopted 19 November minutes or a corrected tracker; do not infer missing digits from row order.",
-    "If identities are verified, design an edition/row-specific mapping that preserves the printed identifiers and avoids a global 25/2026 or 26/2026 alias.",
-    "Review every physical page and continuation, all new/revised notes and adopted decision wording, then exact-source summaries and issue links.",
-    "Independently derive release inventory and coverage; accept baseline only after full validation."
-  ],
-  "acceptance": {
-    "baselineAdvanced": false,
-    "catalogueChanged": false,
-    "distChanged": false,
-    "productionPublished": false
-  },
   "additionalSourceLookup": {
     "pythonUrllibAgenda": "403 Forbidden",
     "curlAgenda": "succeeded; original discovery and PDF downloads had no errors",
     "adoptedMinutes": "not yet verified"
   },
   "validation": {
-    "unitTests": 57,
+    "unitTests": 60,
     "catalogueProvenance": "passed",
     "routeMotion": "passed",
-    "sourceLinks": "38 accepted editions passed",
+    "sourceLinks": "39 accepted editions passed",
     "browsingAndJavascript": "passed",
-    "acceptedPathsUnchanged": true,
-    "scope": "Existing accepted release only; not acceptance of the proposed December records."
-  }
+    "scope": "December release validated with all earlier source rows, quotations and routes retained."
+  },
+  "resolution": {
+    "verifiedAgainst": "https://lanecove.infocouncil.biz/Open/2026/11/CNL_19112026_MIN.PDF",
+    "corrections": "catalogue/identifier-verifications.json",
+    "acceptance": "monitor/accepted/10122026-e141b6e87250945a8bb736d2f25ceb72e6c25ad2e79826e203579b1b94c7f4b6-acceptance.json",
+    "allSevenIdentitiesResolved": true,
+    "fullPhysicalAndEditorialReviewComplete": true,
+    "userRequestedFollowup": true
+  },
+  "initialAcceptance": {
+    "baselineAdvanced": false,
+    "catalogueChanged": false,
+    "distChanged": false,
+    "productionPublished": false
+  },
+  "initialPhysicalReview": {
+    "pagesInspected": [
+      8,
+      9,
+      10
+    ],
+    "finding": "The rendered PDF itself prints 26 for four distinct November decisions, 25 for two others, and 2 for the Disability Inclusion/Access proposal. These are not OCR/extractor truncations. Page 11 was rendered but not visually reviewed. Full edition physical review has not been completed."
+  },
+  "originalReviewRequirements": [
+    "Verify each affected identity against officially adopted 19 November minutes or a corrected tracker; do not infer missing digits from row order.",
+    "If identities are verified, design an edition/row-specific mapping that preserves the printed identifiers and avoids a global 25/2026 or 26/2026 alias.",
+    "Review every physical page and continuation, all new/revised notes and adopted decision wording, then exact-source summaries and issue links.",
+    "Independently derive release inventory and coverage; accept baseline only after full validation."
+  ]
 }

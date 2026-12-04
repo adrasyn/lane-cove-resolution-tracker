@@ -313,6 +313,14 @@
       "pdf_url": "https://ecouncil.lanecove.nsw.gov.au/TRIM/documents_TE/753473550/TRIM_Resolution%20Tracker%20for%20Council%20meeting%2019%20November%202026_2064907.PDF",
       "pages": 57,
       "sha256": "ab81840a5e5170e286ecdf2cd71d26b9351a49c066d6239294c8b323cbce0da9"
+    },
+    {
+      "date": "10122026",
+      "agenda": "https://lanecove.infocouncil.biz/Open/2026/12/CNL_10122026_AGN.HTM",
+      "source": "https://ecouncil.lanecove.nsw.gov.au/trim/GenDocLink.asp?RecId=93774/26",
+      "pdf_url": "https://ecouncil.lanecove.nsw.gov.au/TRIM/documents_TE/251027369/TRIM_Resolution%20Tracker%20for%20Council%20meeting%2010%20December%202026_2071157.PDF",
+      "pages": 60,
+      "sha256": "e141b6e87250945a8bb736d2f25ceb72e6c25ad2e79826e203579b1b94c7f4b6"
     }
   ]
 }

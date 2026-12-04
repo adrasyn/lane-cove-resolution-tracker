@@ -44,23 +44,28 @@ GROUPS=[
  ('affordable-housing-policy',['111/2026','190/2026']),
  ('fire-safety-policy',['113/2026','191/2026']),
  ('civic-art-collection-policy',['107/2026','188/2026']),
- ('planning-agreements-policy',['106/2026','185/2026']),
+ ('planning-agreements-policy',['106/2026','185/2026','268/2026']),
  ('st-leonards-south-areas-22-23',['96/2026','156/2026']),
  ('community-engagement',['148/2025','133/2026','181/2026']),
- ('burns-bay-reserve-masterplan',['165/2026','228/2026','229/2026']),
+ ('burns-bay-reserve-masterplan',['165/2026','228/2026','229/2026','274/2026']),
  ('data-breach-policy',['157/2026','216/2026']),
  ('vacant-development-sites',['126/2026','225/2026']),
  ('safe-phone-initiative',['8/2026','222/2026']),
  ('watercraft-storage-policy',['82/2026','164/2026']),
  ('anglo-road-closure',['155/2025','230/2026']),
  ('st-leonards-contributions',['159/2025','27/2026']),
- ('climate-emergency-plan',['251/2024','189/2026']),
+ ('climate-emergency-plan',['251/2024','189/2026','273/2026']),
  ('pride-community-grants',['196/2025','298/2025','58/2026']),
  ('domestic-violence-prevention',['287/2025','57/2026']),
- ('e-bike-safety',['129/2026','175/2026']),
+ ('e-bike-safety',['129/2026','175/2026','276/2026','277/2026']),
  ('canberra-avenue',['145/2025','289/2025']),
  ('lgnsw-conference-2026',['163/2026','217/2026']),
  ('advisory-committee-appointments',['201/2026','202/2026','203/2026']),
+ ('resolution-255-2024',['255/2024','275/2026']),
+ ('resolution-155-2026',['155/2026','272/2026']),
+ ('resolution-183-2026',['183/2026','269/2026']),
+ ('resolution-186-2026',['186/2026','270/2026']),
+ ('resolution-243-2026',['243/2026','254/2026']),
  ('mayor-and-deputy-mayor-election',['198/2026','199/2026','200/2026'])
 ]
 
@@ -72,11 +77,34 @@ def normal_target(s):
  nums=re.findall(r'\d+',s)
  return tuple(map(int,nums)) if len(nums)==3 else fingerprint(s)
 
+def validate_identifiers(doc):
+ # A printed number can be incomplete. Corrections are specific to a reviewed
+ # edition/row and exact source text; never globally alias a short number.
+ fixes=load(ROOT/'identifier-verifications.json') if (ROOT/'identifier-verifications.json').exists() else []
+ applicable=[f for f in fixes if f['edition']==doc['source']['date']]
+ keys=[r['key'] for r in doc['records']]
+ if (applicable or doc.get('identifierReview')) and len(keys)!=len(set(keys)):raise ValueError('Duplicate source identities require review: '+doc['source']['date'])
+ for row in doc['records']:
+  if not row.get('printedMinuteItem'):continue
+  candidates=[f for f in applicable if f['verifiedKey']==row['key']]
+  if len(candidates)!=1:raise ValueError('Unverified printed identifier: '+row['key'])
+  fix=candidates[0]
+  payload={k:v for k,v in row.items() if k not in ['printedMinuteItem','sourceIdentifier']}
+  digest=hashlib.sha256(json.dumps(payload,sort_keys=True).encode()).hexdigest()
+  if (fix['printedKey']!=row['printedMinuteItem'] or fix['meeting']!=row['meeting']
+      or fix['title']!=row['title'] or fix['reviewedRowSha256']!=digest
+      or fix['sourceSha256']!=doc['source'].get('sha256')):
+   raise ValueError('Reviewed identifier context differs: '+row['key'])
+ for fix in applicable:
+  if not any(r['key']==fix['verifiedKey'] and r.get('printedMinuteItem')==fix['printedKey'] for r in doc['records']):
+   raise ValueError('Missing reviewed identifier: '+fix['verifiedKey'])
+
 def records():
  docs={}
  for p in (ROOT/'structured').glob('*-rows.json'):
   doc=load(p)
   if doc['source'].get('duplicate_of'):continue
+  validate_identifiers(doc)
   docs[doc['source']['date']]=doc
  aliases=collections.defaultdict(set)
  for doc in docs.values():
@@ -190,6 +218,8 @@ def model():
  return out
 
 GROUP_COPY={
+ 'resolution-183-2026':('Kindy Cove governance policies','Childcare governance & advisory committee','Council reviewed, publicly exhibited and adopted governance and management policies for Kindy Cove and its Management Advisory Committee.'),
+ 'resolution-186-2026':('CCTV & video surveillance policy','Consultation & policy adoption','Council developed, publicly exhibited and adopted a policy for Closed Circuit Television and video surveillance.'),
  'market-square':('Market Square','Lifts, escalators & building management','Repeated lift and escalator failures affect access to Market Square. Council is seeking to improve reliability and change how the shared building is managed.'),
  'karilla-avenue':('Karilla Avenue & safer streets','Traffic calming & the 40 km/h area','A raised crossing and a 40 km/h area aim to make Lane Cove North safer. A separate study will check through-traffic on Karilla Avenue.'),
  'food-scraps':('Food scraps collection','House collections & apartment rollout','Council is introducing food-only bin collections. House collections and the later rollout to apartments have different timetables, with apartment space and bin numbers under review.'),
@@ -316,6 +346,9 @@ def compile_site(m):
    if len(entries)>1:event['title']+=f' (+{len(entries)-1})'
    events.append(event)
   context=[]
+  for row in rows:
+   if row.get('printedMinuteItem'):
+    context.append('The '+dt.date.fromisoformat(iso(row['edition'])).strftime('%-d %B %Y')+' tracker prints minute '+str(row['minute'])+' for this decision. The adopted '+dt.date.fromisoformat(row['meeting']).strftime('%-d %B %Y')+' minutes confirm '+row['key']+'. The original printed identifier and wording are retained in the source records.')
   verification=[v for v in load(ROOT/'historical-minutes-verification.json') if any(k in keys for k in v['sourceKeys'])] if (ROOT/'historical-minutes-verification.json').exists() else []
   if '67+68/2024' in keys:context.append('The tracker reproduces the foreshadowed Children and Families motion. The adopted minutes confirm the strategy decision as 67/2024 and the separate childcare tender/report decision as 68/2024.')
   if item['id']=='market-square':context.append('Earlier report and advice tasks were marked Completed. The later task to appoint a manager remains In Progress; a completed report does not confirm that the lifts are reliable.')

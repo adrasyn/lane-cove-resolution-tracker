@@ -1,6 +1,6 @@
 # December 2026 tracker: identifier review required
 
-**Pending evidence only. Do not merge as an accepted data release.**
+**Resolved on 4 December 2026.** Adopted November minutes verify all seven incomplete identifiers. The accepted edition, source-specific corrections and full validation are recorded in `monitor/accepted/10122026-e141b6e87250945a8bb736d2f25ceb72e6c25ad2e79826e203579b1b94c7f4b6-acceptance.json` and `catalogue/identifier-verifications.json`. The original blocked findings and unmodified extraction below remain as history.
 
 Council published the 10 December edition, first seen 2026-12-03T20:17:28.848640+00:00. The scanner checked 39 agendas and 22 PDFs: 21 accepted hashes unchanged, one new PDF, zero scan/transport errors. Extraction staged 56 rows across 60 pages and exited 2 with duplicate-key warnings for 26/2026 and 25/2026.
 
@@ -26,11 +26,11 @@ Four distinct November decisions print 26 and two print 25. The accepted catalog
 
 The PDF bytes and unmodified extraction are preserved here. No identifier has been corrected by inference. Only pages 8–10 were visually reviewed; full source review and editorial processing remain pending. A separate Python urllib request for the December agenda returned 403; curl fetched it successfully. The scanner itself downloaded all PDFs without errors.
 
-## Required next steps
+## Original review requirements (now completed)
 
 1. Confirm the seven affected identities against adopted November minutes or a corrected Council PDF. Row order is insufficient evidence.
 2. Preserve printed identifiers separately from verified identities. Any mapping must be specific to this edition/row; a global alias would corrupt the unrelated February decisions.
 3. Complete physical review of all 60 pages, changes, source-bound summaries, evidence-based issue matching and independent inventory.
 4. Run verification and visual checks; advance baseline only for incorporated, validated data.
 
-The accepted baseline, catalogue, 19 November coverage date and production site remain unchanged. Keep this one review proposal keyed to edition and SHA; later scans must not create duplicates.
+At initial detection, the accepted 19 November release remained unchanged. The follow-up review completed these requirements and incorporated the edition without altering any earlier physical row or quotation. This same proposal is resolved by the December release.

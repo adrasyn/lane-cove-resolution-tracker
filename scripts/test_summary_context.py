@@ -23,6 +23,7 @@ class SummaryContextTests(unittest.TestCase):
             temporary = pathlib.Path(directory)
             shutil.copytree(ROOT / 'catalogue/structured', temporary / 'structured')
             shutil.copyfile(ROOT / 'catalogue/historical-links.json', temporary / 'historical-links.json')
+            shutil.copyfile(ROOT / 'catalogue/identifier-verifications.json', temporary / 'identifier-verifications.json')
             original_root = build.ROOT
             build.ROOT = temporary
             try:
@@ -38,7 +39,7 @@ class SummaryContextTests(unittest.TestCase):
             shutil.copyfile(ROOT / 'catalogue/release-inventory.json', temporary / 'release-inventory.json')
             for name in ['index.html', 'app.js']:
                 shutil.copyfile(ROOT / 'dist' / name, temporary / name)
-            for pattern in ['editorial-output-*.json', 'note-*.json', 'historical-minutes-verification.json']:
+            for pattern in ['editorial-output-*.json', 'note-*.json', 'historical-minutes-verification.json', 'identifier-verifications.json']:
                 for source in (ROOT / 'catalogue').glob(pattern):
                     shutil.copyfile(source, temporary / source.name)
             if edit:
@@ -73,6 +74,40 @@ class SummaryContextTests(unittest.TestCase):
         self.assertIn('22102026:1/2026', rows)
         self.assertIn('19112026:215/2026', rows)
         self.assertIn('215/2026', issue['aliases'])
+
+    def test_december_identifiers_cannot_contaminate_february_decisions(self):
+        issues, _, rows, _ = self.compile()
+        ev = next(i for i in issues if i['id'] == 'ev-charging-policy')
+        sydney = next(i for i in issues if i['id'] == 'resolution-26-2026')
+        self.assertNotIn('261/2026', sydney['resolutions'])
+        self.assertNotIn('256/2026', ev['resolutions'])
+        self.assertNotIn('10122026:25/2026', rows)
+        self.assertNotIn('10122026:26/2026', rows)
+        expected = {'261/2026': '26/2026', '262/2026': '26/2026',
+                    '265/2026': '26/2026', '266/2026': '26/2026',
+                    '256/2026': '25/2026', '257/2026': '25/2026',
+                    '271/2026': '2/2026'}
+        for verified, printed in expected.items():
+            row = rows['10122026:' + verified]
+            self.assertEqual(row['printedMinuteItem'], printed)
+            self.assertEqual(row['meeting'], '2026-11-19')
+            issue = next(i for i in issues if verified in i['resolutions'].split(' → '))
+            self.assertIn('adopted 19 November 2026 minutes confirm', issue['caution'])
+
+    def test_reviewed_identifier_rejects_changed_context(self):
+        source = json.loads((ROOT / 'catalogue/structured/10122026-rows.json').read_text())
+        row = next(r for r in source['records'] if r['key'] == '261/2026')
+        row['comments'] = 'An unrelated project update.'
+        with self.assertRaisesRegex(ValueError, 'Reviewed identifier context differs'):
+            build.validate_identifiers(source)
+
+    def test_reviewed_identifier_rejects_reintroduced_duplicate_numbers(self):
+        source = json.loads((ROOT / 'catalogue/structured/10122026-rows.json').read_text())
+        for row in source['records']:
+            if row.get('printedMinuteItem'):
+                row['key'] = row['printedMinuteItem']
+        with self.assertRaisesRegex(ValueError, 'Duplicate source identities require review'):
+            build.validate_identifiers(source)
 
     def test_changed_physical_source_requires_inventory_review(self):
         def change_source(directory):
